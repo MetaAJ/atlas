@@ -1,5 +1,6 @@
 from fastapi import APIRouter, UploadFile
 from app.services.resume_service import upload_resume
+from app.schemas.resume import ResumeUploadResponse
 
 router = APIRouter(
     prefix="/resume",
@@ -7,7 +8,7 @@ router = APIRouter(
 )
 
 
-@router.post("/upload")
-async def upload_resume_request(file: UploadFile) -> dict[str | None , str]:
-    result = upload_resume(file)
-    return result
+@router.post("/upload",response_model=ResumeUploadResponse)
+async def upload_resume_request(file: UploadFile) -> ResumeUploadResponse:
+    return await upload_resume(file)
+

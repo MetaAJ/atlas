@@ -46,3 +46,13 @@ Autonomous Research
 Phase 4
 
 Career Copilot
+
+
+## Current Features
+
+- Upload PDF resumes
+- Validate file type
+- Reject empty uploads or files that are not a pdf.
+- Store files with UUID filenames
+- Preserve original filename
+- Structured API responses with FastAPI and Pydantic
