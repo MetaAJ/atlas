@@ -1,9 +1,12 @@
 from pathlib import Path
-from fastapi import HTTPException
+from fastapi import HTTPException, UploadFile
 from app.services.storage_service import StorageService
 from app.services.parser_service import ParserService
+from app.services.chunking_service import ChunkingService
+from app.services.embedding_service import EmbeddingService
 
-async def upload_resume(file) -> dict[str, str | int]:
+
+async def upload_resume(file: UploadFile) -> dict[str, str | int]:
     content = await file.read()
     filename = file.filename
     if not len(content):
@@ -18,6 +21,12 @@ async def upload_resume(file) -> dict[str, str | int]:
     
     parser = ParserService()
     parsed_text = parser.extract_text(storage_metadata["filepath"])
+    
+    chunking = ChunkingService()
+    chunks = chunking.create_chunks(parsed_text)
+    
+    embedding = EmbeddingService()
+    embed_vectors = embedding.embed_chunks(chunks)
     
     return {
         "filename" : storage_metadata["filename"],
