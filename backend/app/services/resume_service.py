@@ -4,6 +4,7 @@ from app.services.storage_service import StorageService
 from app.services.parser_service import ParserService
 from app.services.chunking_service import ChunkingService
 from app.services.embedding_service import EmbeddingService
+from app.services.vector_store_service import VectorStoreService
 
 
 async def upload_resume(file: UploadFile) -> dict[str, str | int]:
@@ -27,6 +28,25 @@ async def upload_resume(file: UploadFile) -> dict[str, str | int]:
     
     embedding = EmbeddingService()
     embed_vectors = embedding.embed_chunks(chunks)
+    
+    
+    db_directory = Path("chroma_db")
+    ids, metadata = [], []
+    for i, _ in enumerate(chunks):
+            ids.append(
+                    f'{storage_metadata["resume_id"]}_{i}'
+                    )
+            metadata.append(
+                    {
+                            "resume_id": storage_metadata["resume_id"],
+                            "filename": storage_metadata["filename"],
+                            "chunk_index": i
+                            }
+                    )
+            
+    vector_store = VectorStoreService(db_directory)
+    vector_store.add_chunks(ids, embed_vectors, chunks, metadata)
+            
     
     return {
         "filename" : storage_metadata["filename"],
