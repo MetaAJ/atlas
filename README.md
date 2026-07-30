@@ -27,6 +27,8 @@ PostgreSQL
 
 Redis
 
+ChromaDB
+
 Docker
 
 --> Roadmap:
@@ -55,4 +57,6 @@ Career Copilot
 - Reject empty uploads or files that are not a pdf.
 - Store files with UUID filenames
 - Preserve original filename
+- Create chunks and vectors for filetext
+- Store resumeid, chunks, vectors, metadata using ChromaDB functionality
 - Structured API responses with FastAPI and Pydantic

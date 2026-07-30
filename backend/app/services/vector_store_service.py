@@ -15,4 +15,9 @@ class VectorStoreService:
                        documents=documents,
                        metadatas=metadata
                        )
-    
+        
+        
+    def search_chunks(self, query_embeddings: list[list[float]], top_k: int):
+        return self.collection.query(query_embeddings=query_embeddings,
+                              n_results=top_k
+                              )

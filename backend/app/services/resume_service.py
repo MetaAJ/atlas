@@ -11,10 +11,16 @@ async def upload_resume(file: UploadFile) -> dict[str, str | int]:
     content = await file.read()
     filename = file.filename
     if not len(content):
-            raise HTTPException(status_code=400, detail="File is empty")
+            raise HTTPException(
+                    status_code=400, 
+                    detail="File is empty"
+                    )
 
     if Path(filename).suffix.lower() != ".pdf":
-            raise HTTPException(status_code=400, detail="File is not a PDF")
+            raise HTTPException(
+                    status_code=400, 
+                    detail="File is not a PDF"
+                    )
 
     uploads = Path("uploads")
     storage = StorageService(uploads)

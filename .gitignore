@@ -20,3 +20,9 @@ out/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Uploaded resumes
+uploads/
+
+# ChromaDB persistent storage
+chroma_db/
