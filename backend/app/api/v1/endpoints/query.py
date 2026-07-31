@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from app.services.retrieval_service import RetrievalService
 from app.schemas.query_request import QueryRequest
+from app.schemas.query_response import QueryResponse
 
 router = APIRouter(
     prefix="/query",
@@ -8,7 +9,7 @@ router = APIRouter(
 )
 
 
-@router.post("/")
+@router.post("/",response_model=QueryResponse)
 async def query_request(request: QueryRequest):
     retriever = RetrievalService()
     return retriever.retrieve(request.question, request.top_k)
