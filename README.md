@@ -159,32 +159,6 @@ Rather than relying on career consultants or expensive coaching sessions, Atlas 
 
 ---
 
-# 📂 Project Structure
-
-```text
-backend/
-│
-├── app/
-│   ├── api/
-│   ├── schemas/
-│   ├── services/
-│   │   ├── storage_service.py
-│   │   ├── parser_service.py
-│   │   ├── chunking_service.py
-│   │   ├── embedding_service.py
-│   │   ├── vector_store_service.py
-│   │   ├── retrieval_service.py
-│   │   └── llm_service.py
-│   │
-│   └── main.py
-│
-├── uploads/
-├── chroma_db/
-└── requirements.txt
-```
-
----
-
 # 🎯 Project Goals
 
 - Build a production-grade AI application.
@@ -229,9 +203,3 @@ backend/
 # 🤝 Contributing
 
 Atlas is currently under active development. Contributions, ideas, and feedback are always welcome.
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
