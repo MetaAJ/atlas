@@ -14,6 +14,8 @@ __pycache__/
 node_modules/
 .next/
 out/
+dist/
+*.log
 
 # Editors and OS
 .vscode/

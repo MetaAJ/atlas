@@ -12,4 +12,8 @@ router = APIRouter(
 @router.post("/",response_model=QueryResponse)
 async def query_request(request: QueryRequest):
     retriever = RetrievalService()
-    return retriever.retrieve(request.question, request.top_k)
+    return retriever.retrieve(
+        resume_id=request.resume_id,
+        question=request.question,
+        top_k=request.top_k
+    )

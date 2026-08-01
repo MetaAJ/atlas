@@ -14,21 +14,22 @@ class RetrievalService:
         self.llm = LLMService()
     
     
-    def retrieve(self, question: str, top_k: int = 5) -> QueryResponse:
+    def retrieve(self, resume_id: str, question: str, top_k: int = 5) -> QueryResponse:
         if not question.strip():
             raise HTTPException(
             status_code=400,
             detail="Question cannot be empty."
             )
         query_vector = self.embedding.embed_query(question)
-        results = self.vector_store.search_chunks([query_vector],top_k)
-        documents = results["documents"][0]
+        results = self.vector_store.search_chunks([query_vector],top_k,filter={"resume_id":resume_id})
         
         if not results["documents"] or not results["documents"][0]:
             raise HTTPException(
                 status_code=404,
                 detail="No relevant resume content found."
             )
+                
+        documents = results["documents"][0]
             
         context = "\n\n".join(documents)
         answer = self.llm.generate_answer(question,context)

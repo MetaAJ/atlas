@@ -50,7 +50,7 @@ async def upload_resume(file: UploadFile) -> dict[str, str | int]:
                             }
                     )
             
-    vector_store = VectorStoreService(db_directory)
+    vector_store = VectorStoreService(db_directory, "resume_embeddings")
     vector_store.add_chunks(ids, embed_vectors, chunks, metadata)
             
     
@@ -58,5 +58,6 @@ async def upload_resume(file: UploadFile) -> dict[str, str | int]:
         "filename" : storage_metadata["filename"],
         "size" : storage_metadata["size"],
         "preview" : parsed_text[:300],
+        "resume_id": storage_metadata["resume_id"],
         "status" : "success"
     }
